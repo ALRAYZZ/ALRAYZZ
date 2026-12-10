@@ -1,37 +1,39 @@
 # Alejandro Montaner Roig
 
-### Cybersecurity Analyst & Developer
+### SOC Analyst · Blue Team · Security Tooling
 
+Welcome to my GitHub! I am a security guy who likes software, operating systems, and network protocols.
 
-Welcome to my GitHub! I am a security guy who likes software and network protocols.
+My path into cybersecurity is self-taught—transitioning from 7+ years of hands-on retail IT support and a Business Management and Economics background into defensive security and low-level tooling. I learn best by breaking down unfamiliar problems, building tools from scratch, and documenting what I find. This profile acts as my working portfolio for defensive labs, security tools, and investigation write-ups.
 
-The goal of this profile is to document my practical learning path and to house my defensive lab configurations, security tools, and programming projects.
+---
 
-
-## Technical Skills
+## Certifications & Technical Skills
 
 ### Certifications
 
-- Junior Cybersecurity Associate **[CJCA]** - Hack the Box
-
-- Defensive Security Analyst **[CDSA]** - Hack the Box
+- **Certified Defensive Security Analyst (CDSA)** — Hack The Box *(Oct 2026 · ID: `HTBCERT-1F68C82300`)*
+- **Certified Junior Cybersecurity Associate (CJCA)** — Hack The Box *(May 2026 · ID: `HTBCERT-E4F0A489DC`)*
+- **Hack The Box:** [Master Rank (Level 70)](https://profile.hackthebox.com/profile/019c76fc-7032-732b-a23c-1dd7aceb5cc7) · 55+ Academy modules · 4 completed paths (incl. SOC Analyst) · 10+ Sherlocks · 20+ machines
 
 **Cybersecurity & Monitoring:**
-- **SIEM & Logging:** Elastic Stack (ELK), Elastic Agent data ingestion, Log Analysis & Normalization (ECS)
-- **Traffic & Host Analysis:** Wireshark, Nmap, TCP/IP protocol diagnostics, Windows/Linux Event Logs, Sysmon
-- **Methodologies:** Attack surface enumeration, vulnerability assessment, privilege escalation analysis
+- **SIEM & Logging:** Elastic Stack (ELK), Elastic Security, Elastic Agent, Kibana, Splunk (working familiarity), Windows Event Logs, Sysmon, Linux Syslog, Log Normalization (ECS)
+- **Detection & Forensics:** Alert Triage, Event Correlation, Threat Hunting, MITRE ATT&CK, YARA, SIGMA, Memory Forensics, Static & Dynamic Malware Analysis (IDA Pro, x64dbg)
+- **Traffic & Testing:** Wireshark, tcpdump, Nmap, TCP/IP protocol diagnostics, authorized web/API security testing (YesWeHack)
 
 **Software & Systems Engineering:**
-- **Languages:** **Rust** (Security Tooling), C++, C#, Python, Bash / PowerShell (Automation)
-- **Frameworks & Ecosystems:** .NET Core, ASP.NET Web API, WPF, wgpu / DirectX (Low-level rendering)
-- **DevOps & Tools:** Linux/Unix toolchains, Docker (Basic), Git/GitHub, Visual Studio, Vim
+- **Languages:** **Rust** (Security Tooling), **Python**, C#, C++, Bash / PowerShell, SQL
+- **Frameworks & Ecosystems:** FastAPI, SQLite, PostgreSQL, .NET / ASP.NET Web API, React / TypeScript, wgpu / DirectX
+- **DevOps & Tools:** Linux/Unix toolchains, Docker, Git/GitHub, Visual Studio, Vim
 
 <p align="left">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-original.svg" width="40" alt="Rust"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40" alt="Python"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" width="40" alt="C#"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" width="40" alt="C++"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" width="40" alt="Python"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" width="40" alt=".NET"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" width="40" alt="Linux"/>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" width="40" alt="SQLite"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" width="40" alt="PostgreSQL"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" width="40" alt="Docker"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" alt="Git"/>
@@ -41,33 +43,46 @@ The goal of this profile is to document my practical learning path and to house 
 
 ## Featured Projects & Labs
 
-### Centralized SIEM & Monitoring Lab
-*Configured a self-hosted defensive security infrastructure to monitor live endpoint telemetry.*
-- Deployed a **Linux-hosted Elastic SIEM** instance alongside Kibana for centralized security monitoring.
-- Configured and deployed **Elastic Agent** on a Windows target endpoint to ingest security-critical event logs and Sysmon telemetry.
-- Developed customized Kibana filters and basic detection rules to identify indicators of compromise (IoCs), privilege escalation attempts, and anomalous behavior.
+### Phalanx — Defensive Windows Compromise Assessment Platform *(Rust · Active Private Project)*
+*A standalone defensive Windows triage CLI (`phalanx.exe`, 7-crate workspace) built to inspect an endpoint and determine whether it is clean or compromised. Technical walkthrough & demo available on request.*
+- Runs **17 native Windows collectors** covering persistence (Registry Run keys, Winlogon, Services, Scheduled Tasks, WMI subscriptions, COM hijacking, IFEO), active ports mapped to owning processes, named pipes, read-only memory triage, kernel driver/BYOVD cross-views, local hardening, and Active Directory auditing.
+- Evaluates host telemetry against **27 MITRE ATT&CK-mapped YAML detection rules**, backed by SQLite WAL storage, Merkle-hashed baselines, a STRIDE threat model, and a 5-tab interactive HTML report dashboard.
 
-### Low-Level Network Telemetry Tools
-*Built native networking utilities in Rust and C++ to study protocol manipulation and data capture.*
-- Developed custom packet sniffing, host discovery, and network diagnostic applications.
-- Analyzed layer 3/4 headers (IP/TCP/UDP) directly from raw sockets to study packet structure and malicious traffic anomalies.
+### [SentinelLite SIEM](https://github.com/ALRAYZZ/sentinellite-siem) — Lightweight Windows SIEM MVP *(Rust, Axum, SQLite, React/TS)*
+*A local Windows SIEM built from scratch to study event collection, XML normalization, and detection pipelines end-to-end.*
+- Polls `Security`, `System`, `Application`, and `Sysmon/Operational` event channels directly through `wevtapi.dll`, normalizing raw Windows XML telemetry into SQLite WAL storage.
+- Exposes a local Axum API and React/TypeScript dashboard with starter detections for failed logons, new local accounts, service installations, and encoded PowerShell execution.
+
+### Aperture — Scope-Enforced AI Recon & Pentest Workstation *(Python FastAPI, Rust, React/TS · Active Private Project)*
+*A Kali Linux security workstation designed around OS-enforced scope boundaries, deterministic tool parsing, and auditable workflows. Technical walkthrough & demo available on request.*
+- Separates a Python FastAPI control plane from a Rust local hub/sandbox using `nftables` default-drop network namespaces, pinned DNS, and isolated PTYs so scope is enforced at the OS level.
+- Integrates 18 allowlisted Kali tool manifests (`MANIFEST.sha256`), 8 deterministic parsers (Nmap XML, Nuclei, ffuf, httpx, Subfinder, OpenAPI, HAR), and SHA-256 hash-chained audit logs.
+
+### Centralized SIEM Lab & Blue Team Write-Ups
+*Self-hosted defensive lab infrastructure paired with documented investigations: [Sherlocks Write-Ups](https://github.com/ALRAYZZ/sherlocks-write-ups) · [CTF Write-Ups](https://github.com/ALRAYZZ/ctf-write-ups).*
+- Deployed a Linux-hosted **Elastic Stack (ELK)** SIEM + Kibana with **Elastic Agents** on Windows and Linux endpoints ingesting Windows Event Logs, Sysmon telemetry, and Syslog.
+- Practiced alert triage, event correlation, threat hunting, and YARA/SIGMA detection rules alongside 10+ HTB Sherlock defensive investigations (malware analysis, memory forensics, SIEM timelines) and 20+ lab machines.
+
+### Low-Level Network Telemetry & Systems Utilities
+*Native networking and security utilities built to study protocol structure and OS behavior close to the wire: [security-network-projects](https://github.com/ALRAYZZ/security-network-projects) · [PacketInspector](https://github.com/ALRAYZZ/PacketInspector) · [YourPassOffline](https://github.com/ALRAYZZ/YourPassOffline).*
+- Built custom packet sniffers, host-discovery utilities, raw-socket Layer 3/4 (IPv4/TCP/UDP) header inspectors in Rust and C++, an offline encrypted password vault in C#, and C#/.NET backend applications.
 
 ---
 
 ## Current Focus & Objectives
 
-- **Blue Team Operations:** Designing detection mechanisms, handling alert triaging workflows, and expanding threat hunting techniques.
-- **Windows/Linux Forensics:** Deepening my understanding of OS artifacts, process execution trees, and malware persistence mechanisms.
-- **Secure Architecture:** Using Rust to implement memory-safe networking tools and validating defense-in-depth strategies.
+- **Blue Team Operations & Detection:** Writing practical detection rules, refining alert triage workflows, and improving Windows/Linux threat hunting.
+- **Forensics & Malware Analysis:** Deepening hands-on skill with OS artifacts, process trees, memory analysis, and persistence mechanisms.
+- **Security Tooling & Research:** Building memory-safe defensive tools in Rust and Python while practicing authorized web/API testing on YesWeHack.
 
 ---
 
 ## Connect with Me
 
-I am actively seeking my first professional role as a **SOC Analyst, Security Analyst, or Security Engineer** where I can protect digital infrastructure using a first-principles approach to software and network behavior. 
+I am looking for opportunities as a **SOC Analyst, Blue Team Analyst, or Security Analyst** where I can bring steady troubleshooting, hands-on defensive practice, and the habit of learning fast and delivering on whatever problem is in front of me.
 
-Open to positions in Spain (Lleida / Relocation) and Remote worldwide.
+Open to roles in **Spain (Lleida / Relocation)** and **Remote worldwide** · Languages: Spanish (Native), Catalan (Native), English (Professional).
 
-- **Email:** alroigcode@gmail.com 
+- **Email:** alroigcode@gmail.com
 - **LinkedIn:** [linkedin.com/in/almontaner](https://www.linkedin.com/in/almontaner/)
-- **HTB:** [HTB Profile](https://profile.hackthebox.com/profile/019c76fc-7032-732b-a23c-1dd7aceb5cc7)
+- **Hack The Box:** [HTB Profile](https://profile.hackthebox.com/profile/019c76fc-7032-732b-a23c-1dd7aceb5cc7)
