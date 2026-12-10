@@ -1,6 +1,6 @@
 # Alejandro Montaner Roig
 
-### SOC Analyst · Blue Team · Security Tooling
+### Security Analyst
 
 Welcome to my GitHub! I am a security guy who likes software, operating systems, and network protocols.
 
